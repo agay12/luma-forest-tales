@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luma Forest Tales — The Last Portal in the Luma Forest</title>
+<meta name="description" content="Daily animated fantasy shorts. Lyra, Pico and Bram guard the last portal in the Luma Forest. A new episode every day.">
+<style>
+  :root{
+    --bg:#101713; --surface:#19251e; --surface2:#1e2e25; --forest:#294536;
+    --text:#f1f3e8; --muted:#b7c5b8; --teal:#70c9b2; --violet:#a994d6; --rune:#d3ad68;
+    --border:rgba(112,201,178,.22); --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;font-weight:600}
+  a{color:var(--teal)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(16,23,19,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--teal)}
+  .brand span{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  nav.links{display:flex;gap:22px}
+  nav.links a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  nav.links a:hover{color:var(--teal)}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.95rem}
+
+  .hero{position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url("assets/hero-portal.jpg") center 30%/cover no-repeat}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,23,19,.35),rgba(16,23,19,.72) 62%,var(--bg))}
+  .hero-inner{position:relative;padding:110px 0 90px;max-width:680px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;color:var(--rune);margin-bottom:16px}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:18px;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+  .hero p.lead{font-size:clamp(1.05rem,2.4vw,1.3rem);color:#e6ecdd;margin-bottom:30px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  .cta{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--teal);color:#0c1a14}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);background:rgba(25,37,30,.55)}
+  .daily-note{margin-top:22px;color:var(--muted);font-size:.95rem}
+
+  section{padding:72px 0}
+  section h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:14px}
+  .section-lead{color:var(--muted);max-width:720px;margin-bottom:38px;font-size:1.05rem}
+
+  .story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .story-grid p{color:#dde6d8;margin-bottom:16px;font-size:1.05rem}
+  .story-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .story-img img{display:block;width:100%;height:auto}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .card .portrait{height:260px;background-size:cover;background-repeat:no-repeat}
+  .portrait-lyra{background-image:url("assets/hero-portal.jpg");background-position:18% 62%}
+  .portrait-pico{background-image:url("assets/pico.jpg");background-position:center 42%}
+  .portrait-bram{background-image:url("assets/hero-portal.jpg");background-position:88% 68%}
+  .card-body{padding:22px}
+  .card h3{font-size:1.45rem;margin-bottom:4px}
+  .role{color:var(--rune);font-size:.88rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
+  .card p{color:var(--muted)}
+
+  .episodes{background:linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .ep-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  .ep-card h3{font-size:1.25rem;margin-bottom:10px}
+  .ep-card p{color:var(--muted);margin-bottom:16px}
+  .ep-card a{font-weight:600;text-decoration:none}
+  .ep-card a:hover{text-decoration:underline}
+
+  .quote-box{max-width:760px;margin:0 auto;text-align:center;background:radial-gradient(ellipse at center,rgba(41,69,54,.55),rgba(25,37,30,.2) 70%);border:1px solid var(--border);border-radius:var(--radius);padding:48px 34px}
+  .quote-box blockquote{font-family:Georgia,serif;font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.45;margin-bottom:14px}
+  .quote-box cite{color:var(--rune);font-style:normal;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
+  .quote-btn{margin-top:26px;background:none;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:10px 24px;cursor:pointer;font-size:.95rem;font-weight:600}
+  .quote-btn:hover{background:rgba(112,201,178,.12)}
+
+  .follow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .follow-card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-decoration:none;color:var(--text);transition:transform .15s ease,border-color .15s ease}
+  .follow-card:hover{transform:translateY(-3px);border-color:var(--teal)}
+  .follow-card strong{display:block;font-size:1.1rem;margin-bottom:6px}
+  .follow-card span{color:var(--muted);font-size:.93rem}
+
+  footer{border-top:1px solid var(--border);padding:44px 0 54px;color:var(--muted);font-size:.94rem}
+  footer .ai-note{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:24px;color:#dde6d8}
+  footer .ai-note strong{color:var(--rune)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .cards,.ep-grid{grid-template-columns:1fr}
+    .follow-grid{grid-template-columns:1fr 1fr}
+    .story-grid{grid-template-columns:1fr}
+    nav.links{display:none;position:absolute;top:100%;right:20px;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 22px;gap:14px}
+    nav.links.open{display:flex}
+    .menu-btn{display:block}
+    .hero-inner{padding:76px 0 64px}
+    section{padding:54px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn,.follow-card{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/pico.jpg" alt="Pico, the small teal dragon">
+      <span>Luma Forest Tales</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="links" id="mainNav">
+      <a href="#story">Story</a>
+      <a href="#characters">Characters</a>
+      <a href="#episodes">Episodes</a>
+      <a href="#quotes">Forest Quotes</a>
+      <a href="#follow">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="hero-bg" role="img" aria-label="Lyra and Bram standing before the swirling blue portal in the Luma Forest"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">A daily animated fantasy series</p>
+      <h1>Luma Forest Tales</h1>
+      <p class="lead">Deep in the Luma Forest stands the last portal, and it is cracking. Lyra, Pico and Bram guard it together, one small adventure at a time.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://www.youtube.com/channel/UCLaT_GGwrRYuKWx2PysjqgA" target="_blank" rel="noopener">Watch on YouTube</a>
+        <a class="btn btn-ghost" href="#characters">Meet the guardians</a>
+      </div>
+      <p class="daily-note">A new episode every day, made as short vertical animation for your phone.</p>
+    </div>
+  </div>
+
+  <section id="story">
+    <div class="wrap story-grid reveal">
+      <div>
+        <h2>The Last Portal in the Luma Forest</h2>
+        <p>The Luma Forest was once full of portals, doors of light between the trees. Now only one is left, and something on the other side keeps knocking.</p>
+        <p>Every day the crack grows a little wider. Every day three unlikely guardians show up anyway: a young witch who is still learning her own magic, a small dragon who is braver than he looks, and an old dwarf who has seen this kind of trouble before.</p>
+        <p>Each episode is a short chapter of their watch over the portal. Small moments, strange visitors, and the slow question underneath it all: what happens on the day the door finally opens?</p>
+      </div>
+      <div class="story-img">
+        <img src="assets/hero-portal.jpg" alt="Lyra raising her crystal staff while Bram holds his glowing rune axe before the portal">
+      </div>
+    </div>
+  </section>
+
+  <section id="characters">
+    <div class="wrap reveal">
+      <h2>The Guardians</h2>
+      <p class="section-lead">Three friends, one portal, and a forest that never quite sleeps.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="portrait portrait-lyra" role="img" aria-label="Lyra, the purple-haired witch with her crystal staff"></div>
+          <div class="card-body">
+            <h3>Lyra</h3>
+            <p class="role">The young witch</p>
+            <p>Purple hair, a crystal staff, and more courage than experience. Lyra's magic answers her heart first and her training second, which is exactly why the portal seems to listen to her.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="portrait portrait-pico" role="img" aria-label="Pico, the small teal dragon, flying among floating rocks"></div>
+          <div class="card-body">
+            <h3>Pico</h3>
+            <p class="role">The small dragon</p>
+            <p>A little teal dragon with big eyes and a bigger heart. Pico notices things the others miss, mostly because he is usually flying straight into them.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="portrait portrait-bram" role="img" aria-label="Bram, the dwarf with a braided beard holding his rune axe"></div>
+          <div class="card-body">
+            <h3>Bram</h3>
+            <p class="role">The old dwarf</p>
+            <p>Braided beard, rune axe, and a voice like gravel. Bram has guarded these woods longer than anyone remembers, and he does not plan to stop now.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="episodes" class="episodes">
+    <div class="wrap reveal">
+      <h2>Latest Episodes</h2>
+      <p class="section-lead">A new short episode lands every day. Pick your favourite platform and start from the newest chapter, or go back to the beginning and watch the crack grow.</p>
+      <div class="ep-grid">
+        <article class="ep-card">
+          <h3>Watch on YouTube</h3>
+          <p>Daily episodes as Shorts on the satria channel, plus longer compilations as the story grows.</p>
+          <a href="https://www.youtube.com/channel/UCLaT_GGwrRYuKWx2PysjqgA" target="_blank" rel="noopener">Open the channel</a>
+        </article>
+        <article class="ep-card">
+          <h3>Watch on Facebook</h3>
+          <p>Every episode also arrives on the Luma Forest Tales page, with stories shared the same day.</p>
+          <a href="https://www.facebook.com/profile.php?id=100068739616922" target="_blank" rel="noopener">Open the page</a>
+        </article>
+        <article class="ep-card">
+          <h3>Watch on Instagram</h3>
+          <p>Episodes and forest quotes as Reels, easy to catch up on between other things.</p>
+          <a href="https://www.instagram.com/agay_gober/" target="_blank" rel="noopener">Open Instagram</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="quotes">
+    <div class="wrap reveal">
+      <h2 style="text-align:center">Kata Hutan Luma</h2>
+      <p class="section-lead" style="margin-left:auto;margin-right:auto;text-align:center">Words from the Luma Forest, a quiet daily quote from the same woods the guardians call home.</p>
+      <div class="quote-box">
+        <blockquote id="quoteText">Even the smallest light is still a light, and the forest remembers every one of them.</blockquote>
+        <cite>Kata Hutan Luma</cite>
+        <br>
+        <button class="quote-btn" id="quoteBtn" type="button">Another word from the forest</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow">
+    <div class="wrap reveal">
+      <h2>Follow the Tales</h2>
+      <p class="section-lead">The portal watch continues every day. Come sit by the fire with us.</p>
+      <div class="follow-grid">
+        <a class="follow-card" href="https://www.youtube.com/channel/UCLaT_GGwrRYuKWx2PysjqgA" target="_blank" rel="noopener">
+          <strong>YouTube</strong>
+          <span>satria, daily episodes and compilations</span>
+        </a>
+        <a class="follow-card" href="https://www.facebook.com/profile.php?id=100068739616922" target="_blank" rel="noopener">
+          <strong>Facebook</strong>
+          <span>Luma Forest Tales page</span>
+        </a>
+        <a class="follow-card" href="https://www.instagram.com/agay_gober/" target="_blank" rel="noopener">
+          <strong>Instagram</strong>
+          <span>@agay_gober, episodes and quotes</span>
+        </a>
+        <a class="follow-card" href="https://x.com/NandenAyuni" target="_blank" rel="noopener">
+          <strong>X</strong>
+          <span>@NandenAyuni, updates from the forest</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ai-note"><strong>A note on how this is made:</strong> Luma Forest Tales is an original story, and its animation is created with the help of AI tools, directed and assembled by a human creator. We label it openly so you always know what you are watching.</div>
+    <p>Luma Forest Tales, The Last Portal in the Luma Forest. A new episode every day.</p>
+    <p>&copy; <span id="year">2026</span> Luma Forest Tales. Lyra, Pico and Bram are original characters.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var menuBtn = document.getElementById("menuBtn");
+  var nav = document.getElementById("mainNav");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (event) {
+      if (event.target.tagName === "A") {
+        nav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  var quotes = [
+    "Even the smallest light is still a light, and the forest remembers every one of them.",
+    "Roots do not hurry, and still the tallest tree in the forest grew.",
+    "When the path disappears, walk slower. The forest is not hiding it, it is teaching you to look.",
+    "A crack in the door is not the end of the house. Sometimes it is where the morning gets in.",
+    "Be like the river in the deep woods. You do not need to be loud to keep moving.",
+    "The oldest trees have survived every storm by bending, not by standing still.",
+    "Guard what you love, rest when you must, and come back tomorrow. That is the whole secret."
+  ];
+  var quoteText = document.getElementById("quoteText");
+  var quoteBtn = document.getElementById("quoteBtn");
+  var quoteIndex = 0;
+  if (quoteText && quoteBtn) {
+    quoteBtn.addEventListener("click", function () {
+      var next = quoteIndex;
+      while (next === quoteIndex && quotes.length > 1) {
+        next = Math.floor(Math.random() * quotes.length);
+      }
+      quoteIndex = next;
+      quoteText.textContent = quotes[quoteIndex];
+    });
+  }
+
+  var yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+})();
+</script>
+
+</body>
+</html>
